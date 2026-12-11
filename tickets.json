@@ -1,0 +1,15 @@
+{
+  "BOOK-142": {
+    "summary": "Update booking flow for spec v2: seat hold time, promo rules, confirmation email, refunds",
+    "comments": [
+      {"author": "Alex Rivera (PM)", "created": "2026-03-02",
+       "text": "REQ-103 accessible seating is out of scope for this release. REQ-105 refunds can wait until the next release."},
+      {"author": "Sam Chen (QA lead)", "created": "2026-03-04",
+       "text": "REQ-104: keep the old QR code test until the QR decision is confirmed, do not delete it."},
+      {"author": "Alex Rivera (PM)", "created": "2026-03-06",
+       "text": "Update: REQ-105 refunds are back in scope for this release, priority: critical. REQ-102 priority: high."},
+      {"author": "Jordan Lee (Dev)", "created": "2026-03-06",
+       "text": "Thanks, looks good to me."}
+    ]
+  }
+}

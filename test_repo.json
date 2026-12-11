@@ -1,0 +1,262 @@
+{
+  "campaign": "BookIt Regression (synthetic)",
+  "tests": [
+    {
+      "id": "TC-001",
+      "title": "BOOK | Seat selection | Select up to 6 seats",
+      "requirement_id": "REQ-101",
+      "rule": "A user can select up to 6 seats per booking.",
+      "priority": "high",
+      "preconditions": [
+        "User is on the Seat selection screen"
+      ],
+      "steps": [
+        {
+          "action": "Select 6 seats on the seat map",
+          "expected": "All 6 seats are highlighted as selected"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "high",
+        "requirement": "REQ-101",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-002",
+      "title": "BOOK | Seat selection | Seventh seat is rejected",
+      "requirement_id": "REQ-101",
+      "rule": "Selecting a 7th seat shows the error \"Maximum 6 seats per booking\".",
+      "priority": "high",
+      "preconditions": [
+        "User is on the Seat selection screen"
+      ],
+      "steps": [
+        {
+          "action": "Select 6 seats, then select a 7th",
+          "expected": "Error \"Maximum 6 seats per booking\" is shown"
+        }
+      ],
+      "metadata": {
+        "type": "negative",
+        "priority": "high",
+        "requirement": "REQ-101",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-003",
+      "title": "BOOK | Seat selection | Seat hold lasts 15 minutes",
+      "requirement_id": "REQ-101",
+      "rule": "Selected seats are held for 15 minutes.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Seat selection screen"
+      ],
+      "steps": [
+        {
+          "action": "Select a seat and wait 14 minutes",
+          "expected": "The seat is still held"
+        },
+        {
+          "action": "Wait until 16 minutes have passed",
+          "expected": "The seat is released"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-101",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-004",
+      "title": "BOOK | Seat selection | Deselect releases the seat",
+      "requirement_id": "REQ-101",
+      "rule": "Deselecting a seat releases it immediately.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Seat selection screen"
+      ],
+      "steps": [
+        {
+          "action": "Select a seat, then deselect it",
+          "expected": "The seat shows as available at once"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-101",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-005",
+      "title": "BOOK | Promo codes | Apply one promo code",
+      "requirement_id": "REQ-102",
+      "rule": "A user can apply one promo code per booking.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Promo codes screen"
+      ],
+      "steps": [
+        {
+          "action": "Enter a valid promo code",
+          "expected": "The discount is applied to the total"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-102",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-006",
+      "title": "BOOK | Promo codes | Expired promo code is rejected",
+      "requirement_id": "REQ-102",
+      "rule": "An expired promo code shows the error \"This code has expired\".",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Promo codes screen"
+      ],
+      "steps": [
+        {
+          "action": "Enter an expired promo code",
+          "expected": "Error \"This code has expired\" is shown"
+        }
+      ],
+      "metadata": {
+        "type": "negative",
+        "priority": "medium",
+        "requirement": "REQ-102",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-007",
+      "title": "BOOK | Booking confirmation | Confirmation email arrives in 2 minutes",
+      "requirement_id": "REQ-104",
+      "rule": "A confirmation email is sent within 2 minutes of payment.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Booking confirmation screen"
+      ],
+      "steps": [
+        {
+          "action": "Complete a payment",
+          "expected": "An email arrives within 2 minutes"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-104",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-008",
+      "title": "BOOK | Booking confirmation | Email shows booking reference",
+      "requirement_id": "REQ-104",
+      "rule": "The email contains the booking reference.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Booking confirmation screen"
+      ],
+      "steps": [
+        {
+          "action": "Open the confirmation email",
+          "expected": "The booking reference is visible"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-104",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-009",
+      "title": "BOOK | Booking confirmation | Booking reference length",
+      "requirement_id": "REQ-104",
+      "rule": "The booking reference is 6 characters long.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Booking confirmation screen"
+      ],
+      "steps": [
+        {
+          "action": "Check the reference in the confirmation email",
+          "expected": "It is exactly 6 characters long"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-104",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-010",
+      "title": "BOOK | Booking confirmation | Email shows QR code",
+      "requirement_id": "REQ-104",
+      "rule": "The email contains a QR code.",
+      "priority": "low",
+      "preconditions": [
+        "User is on the Booking confirmation screen"
+      ],
+      "steps": [
+        {
+          "action": "Open the confirmation email",
+          "expected": "A QR code is displayed"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "low",
+        "requirement": "REQ-104",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-011",
+      "title": "BOOK | Gift vouchers | Redeem a gift voucher",
+      "requirement_id": "REQ-106",
+      "rule": "Gift vouchers can be redeemed at checkout.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Gift vouchers screen"
+      ],
+      "steps": [
+        {
+          "action": "Enter a valid voucher code at checkout",
+          "expected": "The voucher value is deducted"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-106",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    }
+  ]
+}
