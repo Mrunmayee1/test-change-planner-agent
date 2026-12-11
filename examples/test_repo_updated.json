@@ -1,0 +1,409 @@
+{
+  "campaign": "BookIt Regression (synthetic)",
+  "tests": [
+    {
+      "id": "TC-001",
+      "title": "BOOK | Seat selection | Select up to 6 seats",
+      "requirement_id": "REQ-101",
+      "rule": "A user can select up to 6 seats per booking.",
+      "priority": "high",
+      "preconditions": [
+        "User is on the Seat selection screen"
+      ],
+      "steps": [
+        {
+          "action": "Select 6 seats on the seat map",
+          "expected": "All 6 seats are highlighted as selected"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "high",
+        "requirement": "REQ-101",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-002",
+      "title": "BOOK | Seat selection | Seventh seat is rejected",
+      "requirement_id": "REQ-101",
+      "rule": "Selecting a 7th seat shows the error \"Maximum 6 seats per booking\".",
+      "priority": "high",
+      "preconditions": [
+        "User is on the Seat selection screen"
+      ],
+      "steps": [
+        {
+          "action": "Select 6 seats, then select a 7th",
+          "expected": "Error \"Maximum 6 seats per booking\" is shown"
+        }
+      ],
+      "metadata": {
+        "type": "negative",
+        "priority": "high",
+        "requirement": "REQ-101",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-003",
+      "title": "BOOK | Seat selection | Selected seats are held for 10 minutes",
+      "requirement_id": "REQ-101",
+      "rule": "Selected seats are held for 10 minutes.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Seat selection screen"
+      ],
+      "steps": [
+        {
+          "action": "Open the Seat selection screen",
+          "expected": "The Seat selection screen is displayed"
+        },
+        {
+          "action": "Set up the situation in the rule: Selected seats are held for 10 minutes",
+          "expected": "The situation is in place"
+        },
+        {
+          "action": "Carry out the user action and observe the result",
+          "expected": "Selected seats are held for 10 minutes"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-101",
+        "source_ticket": "BOOK-142",
+        "last_changed_by_ticket": "BOOK-142"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-004",
+      "title": "BOOK | Seat selection | Deselect releases the seat",
+      "requirement_id": "REQ-101",
+      "rule": "Deselecting a seat releases it immediately.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Seat selection screen"
+      ],
+      "steps": [
+        {
+          "action": "Select a seat, then deselect it",
+          "expected": "The seat shows as available at once"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-101",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-005",
+      "title": "BOOK | Promo codes | Apply one promo code",
+      "requirement_id": "REQ-102",
+      "rule": "A user can apply one promo code per booking.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Promo codes screen"
+      ],
+      "steps": [
+        {
+          "action": "Enter a valid promo code",
+          "expected": "The discount is applied to the total"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-102",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-006",
+      "title": "BOOK | Promo codes | Expired promo code is rejected",
+      "requirement_id": "REQ-102",
+      "rule": "An expired promo code shows the error \"This code has expired\".",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Promo codes screen"
+      ],
+      "steps": [
+        {
+          "action": "Enter an expired promo code",
+          "expected": "Error \"This code has expired\" is shown"
+        }
+      ],
+      "metadata": {
+        "type": "negative",
+        "priority": "medium",
+        "requirement": "REQ-102",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-007",
+      "title": "BOOK | Booking confirmation | Confirmation email arrives in 2 minutes",
+      "requirement_id": "REQ-104",
+      "rule": "A confirmation email is sent within 2 minutes of payment.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Booking confirmation screen"
+      ],
+      "steps": [
+        {
+          "action": "Complete a payment",
+          "expected": "An email arrives within 2 minutes"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-104",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-008",
+      "title": "BOOK | Booking confirmation | The email contains the booking reference and seat numbers",
+      "requirement_id": "REQ-104",
+      "rule": "The email contains the booking reference and seat numbers.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Booking confirmation screen"
+      ],
+      "steps": [
+        {
+          "action": "Open the Booking confirmation screen",
+          "expected": "The Booking confirmation screen is displayed"
+        },
+        {
+          "action": "Set up the situation in the rule: The email contains the booking reference and seat numbers",
+          "expected": "The situation is in place"
+        },
+        {
+          "action": "Carry out the user action and observe the result",
+          "expected": "The email contains the booking reference and seat numbers"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-104",
+        "source_ticket": "BOOK-142",
+        "last_changed_by_ticket": "BOOK-142"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-009",
+      "title": "BOOK | Booking confirmation | The booking reference is 8 characters long",
+      "requirement_id": "REQ-104",
+      "rule": "The booking reference is 8 characters long.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Booking confirmation screen"
+      ],
+      "steps": [
+        {
+          "action": "Open the Booking confirmation screen",
+          "expected": "The Booking confirmation screen is displayed"
+        },
+        {
+          "action": "Set up the situation in the rule: The booking reference is 8 characters long",
+          "expected": "The situation is in place"
+        },
+        {
+          "action": "Carry out the user action and observe the result",
+          "expected": "The booking reference is 8 characters long"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-104",
+        "source_ticket": "BOOK-142",
+        "last_changed_by_ticket": "BOOK-142"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-010",
+      "title": "BOOK | Booking confirmation | Email shows QR code",
+      "requirement_id": "REQ-104",
+      "rule": "The email contains a QR code.",
+      "priority": "low",
+      "preconditions": [
+        "User is on the Booking confirmation screen"
+      ],
+      "steps": [
+        {
+          "action": "Open the confirmation email",
+          "expected": "A QR code is displayed"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "low",
+        "requirement": "REQ-104",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-011",
+      "title": "BOOK | Gift vouchers | Redeem a gift voucher",
+      "requirement_id": "REQ-106",
+      "rule": "Gift vouchers can be redeemed at checkout.",
+      "priority": "medium",
+      "preconditions": [
+        "User is on the Gift vouchers screen"
+      ],
+      "steps": [
+        {
+          "action": "Enter a valid voucher code at checkout",
+          "expected": "The voucher value is deducted"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "medium",
+        "requirement": "REQ-106",
+        "source_ticket": "BOOK-101"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-012",
+      "title": "BOOK | Promo codes | A promo code cannot be combined with a gift voucher",
+      "requirement_id": "REQ-102",
+      "rule": "A promo code cannot be combined with a gift voucher.",
+      "priority": "high",
+      "preconditions": [
+        "User is on the Promo codes screen"
+      ],
+      "steps": [
+        {
+          "action": "Open the Promo codes screen",
+          "expected": "The Promo codes screen is displayed"
+        },
+        {
+          "action": "Set up the situation in the rule: A promo code cannot be combined with a gift voucher",
+          "expected": "The situation is in place"
+        },
+        {
+          "action": "Carry out the user action and observe the result",
+          "expected": "A promo code cannot be combined with a gift voucher"
+        }
+      ],
+      "metadata": {
+        "type": "negative",
+        "priority": "high",
+        "requirement": "REQ-102",
+        "source_ticket": "BOOK-142"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-013",
+      "title": "BOOK | Cancellations and refunds | A user can cancel a booking up to 24 hours before the event for a full refund",
+      "requirement_id": "REQ-105",
+      "rule": "A user can cancel a booking up to 24 hours before the event for a full refund.",
+      "priority": "critical",
+      "preconditions": [
+        "User is on the Cancellations and refunds screen"
+      ],
+      "steps": [
+        {
+          "action": "Open the Cancellations and refunds screen",
+          "expected": "The Cancellations and refunds screen is displayed"
+        },
+        {
+          "action": "Set up the situation in the rule: A user can cancel a booking up to 24 hours before the event for a full refund",
+          "expected": "The situation is in place"
+        },
+        {
+          "action": "Carry out the user action and observe the result",
+          "expected": "A user can cancel a booking up to 24 hours before the event for a full refund"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "critical",
+        "requirement": "REQ-105",
+        "source_ticket": "BOOK-142"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-014",
+      "title": "BOOK | Cancellations and refunds | Cancelling less than 24 hours before the event shows the message \"Refund not available\"",
+      "requirement_id": "REQ-105",
+      "rule": "Cancelling less than 24 hours before the event shows the message \"Refund not available\".",
+      "priority": "critical",
+      "preconditions": [
+        "User is on the Cancellations and refunds screen"
+      ],
+      "steps": [
+        {
+          "action": "Open the Cancellations and refunds screen",
+          "expected": "The Cancellations and refunds screen is displayed"
+        },
+        {
+          "action": "Set up the situation in the rule: Cancelling less than 24 hours before the event shows the message \"Refund not available\"",
+          "expected": "The situation is in place"
+        },
+        {
+          "action": "Carry out the user action and observe the result",
+          "expected": "Cancelling less than 24 hours before the event shows the message \"Refund not available\""
+        }
+      ],
+      "metadata": {
+        "type": "negative",
+        "priority": "critical",
+        "requirement": "REQ-105",
+        "source_ticket": "BOOK-142"
+      },
+      "status": "active"
+    },
+    {
+      "id": "TC-015",
+      "title": "BOOK | Cancellations and refunds | Refunds are returned to the original payment method",
+      "requirement_id": "REQ-105",
+      "rule": "Refunds are returned to the original payment method.",
+      "priority": "critical",
+      "preconditions": [
+        "User is on the Cancellations and refunds screen"
+      ],
+      "steps": [
+        {
+          "action": "Open the Cancellations and refunds screen",
+          "expected": "The Cancellations and refunds screen is displayed"
+        },
+        {
+          "action": "Set up the situation in the rule: Refunds are returned to the original payment method",
+          "expected": "The situation is in place"
+        },
+        {
+          "action": "Carry out the user action and observe the result",
+          "expected": "Refunds are returned to the original payment method"
+        }
+      ],
+      "metadata": {
+        "type": "functional",
+        "priority": "critical",
+        "requirement": "REQ-105",
+        "source_ticket": "BOOK-142"
+      },
+      "status": "active"
+    }
+  ]
+}
